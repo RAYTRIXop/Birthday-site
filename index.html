@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🎉</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#0a0a0a;color:white;overflow-x:hidden;}
+
+/* NAVBAR */
+nav{
+  position:fixed;width:100%;top:0;
+  backdrop-filter:blur(15px);
+  background:rgba(255,255,255,0.05);
+  display:flex;justify-content:space-between;
+  padding:15px 30px;z-index:1000;
+}
+nav h2{color:#ff4ecd;}
+
+/* HERO */
+.hero{
+  height:100vh;
+  display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+  text-align:center;
+  position:relative;
+}
+
+/* COLLAGE */
+.collage{
+  position:absolute;width:100%;height:100%;
+}
+.collage img{
+  position:absolute;width:220px;height:220px;
+  object-fit:cover;border-radius:20px;
+  opacity:.25;filter:blur(2px);
+  animation:float 12s infinite ease-in-out;
+}
+.collage img:nth-child(1){top:10%;left:5%;}
+.collage img:nth-child(2){top:60%;left:10%;}
+.collage img:nth-child(3){top:20%;right:10%;}
+.collage img:nth-child(4){bottom:10%;right:5%;}
+.collage img:nth-child(5){top:40%;left:40%;}
+
+@keyframes float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-30px);}
+}
+
+/* OVERLAY */
+.hero::before{
+  content:"";position:absolute;width:100%;height:100%;
+  background:rgba(0,0,0,.65);z-index:1;
+}
+
+/* HERO TEXT */
+.hero h1{
+  font-size:3rem;
+  animation:glow 2s infinite alternate;
+  position:relative;
+  z-index:2;
+}
+@keyframes glow{
+  from{text-shadow:0 0 10px #ff4ecd;}
+  to{text-shadow:0 0 30px #ff4ecd,0 0 60px #ff4ecd;}
+}
+
+/* BUTTON */
+.btn{
+  margin-top:20px;padding:12px 25px;
+  border-radius:30px;
+  background:linear-gradient(45deg,pink,purple);
+  border:none;color:white;cursor:pointer;
+  z-index:2;
+}
+
+/* 🧸 TEDDY POPUP */
+.teddy{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%, -50%) scale(0.3);
+  width:320px;
+  z-index:2000;
+  opacity:0;
+  pointer-events:none;
+  transition:all 0.8s ease;
+}
+
+.teddy.show{
+  opacity:1;
+  transform:translate(-50%, -50%) scale(1);
+}
+
+/* 🌑 DARK OVERLAY */
+.overlay{
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  background:rgba(0,0,0,0.7);
+  z-index:1500;
+  opacity:0;
+  pointer-events:none;
+  transition:0.5s;
+}
+.overlay.show{
+  opacity:1;
+  pointer-events:auto;
+}
+
+/* SECTIONS */
+section{
+  padding:80px 10%;
+  opacity:0;transform:translateY(50px);
+  transition:1s;
+}
+section.show{opacity:1;transform:translateY(0);}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+.card{
+  padding:20px;border-radius:20px;
+  background:rgba(255,255,255,.05);
+}
+
+/* GALLERY */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:15px;
+}
+.gallery img{
+  width:100%;border-radius:15px;
+}
+
+/* FOOTER */
+footer{text-align:center;padding:30px;background:#111;}
+</style>
+</head>
+
+<body>
+
+<!-- 🌑 OVERLAY -->
+<div class="overlay"></div>
+
+<nav>
+  <h2>🎂 Birthday</h2>
+</nav>
+
+<div class="hero">
+  <div class="collage">
+    <img src="https://images.pexels.com/photos/1108099/pexels-photo-1108099.jpeg">
+    <img src="https://images.pexels.com/photos/1684187/pexels-photo-1684187.jpeg">
+    <img src="https://images.pexels.com/photos/1309644/pexels-photo-1309644.jpeg">
+    <img src="https://images.pexels.com/photos/1767434/pexels-photo-1767434.jpeg">
+    <img src="https://images.pexels.com/photos/167964/pexels-photo-167964.jpeg">
+  </div>
+
+  <!-- YOUR TEDDY IMAGE -->
+  <img src="teddy.png" class="teddy">	
+
+  <h1>Happy Birthday To You!! 🎉</h1>
+  <button class="btn" onclick="surprise()">Open Surprise</button>
+</div>
+
+<!-- MEMORIES -->
+<section id="memories">
+  <h2>Beautiful Memories 💫</h2>
+  <div class="cards">
+    <div class="card">Every moment with you feels like magic.</div>
+    <div class="card">Our memories are my favorite stories.</div>
+    <div class="card">Life is better with you in it.</div>
+  </div>
+</section>
+
+<!-- WISHES -->
+<section id="wishes">
+  <h2>Heartfelt Wishes 💖</h2>
+  <div class="cards">
+    <div class="card">May your dreams come true.</div>
+    <div class="card">You deserve endless happiness.</div>
+    <div class="card">Keep shining always.</div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <h2>Gallery 📸</h2>
+  <div class="gallery">
+    <img src="https://images.pexels.com/photos/414171/pexels-photo-414171.jpeg">
+    <img src="https://images.pexels.com/photos/417173/pexels-photo-417173.jpeg">
+    <img src="https://images.pexels.com/photos/34950/pexels-photo.jpg">
+    <img src="https://images.pexels.com/photos/158607/cairn-fog-mystical-background-158607.jpeg">
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Message 💌</h2>
+  <p>You are my best friend and my biggest blessing ❤️</p>
+</section>
+
+<footer>Made with ❤️ for You</footer>
+
+<!-- MUSIC -->
+<audio id="music">
+  <source src="happy-birthday.mp3">
+</audio>
+
+<script>
+// scroll animation
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting) e.target.classList.add("show");
+  });
+});
+document.querySelectorAll("section").forEach(s=>observer.observe(s));
+
+// surprise
+function surprise(){
+  let music=document.getElementById("music");
+  let teddy=document.querySelector(".teddy");
+  let overlay=document.querySelector(".overlay");
+
+  music.pause();
+  music.currentTime=0;
+  music.play().catch(()=>{});
+
+  teddy.classList.add("show");
+  overlay.classList.add("show");
+
+  // confetti
+  for(let i=0;i<100;i++){
+    let c=document.createElement("div");
+    c.style.position="fixed";
+    c.style.width="10px";
+    c.style.height="10px";
+    c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+    c.style.top="-10px";
+    c.style.left=Math.random()*window.innerWidth+"px";
+    document.body.appendChild(c);
+
+    let fall=Math.random()*5+3;
+    c.animate([{transform:"translateY(0)"},{transform:"translateY(100vh)"}],
+    {duration:fall*1000,easing:"linear"});
+
+    setTimeout(()=>c.remove(),fall*1000);
+  }
+}
+
+// close popup on click
+document.querySelector(".overlay").onclick = () => {
+  document.querySelector(".overlay").classList.remove("show");
+  document.querySelector(".teddy").classList.remove("show");
+};
+</script>
+
+</body>
+</html>
